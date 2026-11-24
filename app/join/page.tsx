@@ -8,6 +8,7 @@ import {
   FoundingDonorOptions,
   MonthlyMemberships,
   OneTimeDonations,
+  YearlyMemberships,
 } from "../components/DonationOptions";
 
 const FOUNDING_DONORS = [
@@ -26,7 +27,7 @@ const FOUNDING_DONORS = [
   "Elizabeth and Rick Bowerman",
 ];
 
-function DonateContent() {
+function JoinContent() {
   return (
     <div className="min-h-screen bg-[#0a0a0a] font-sans text-white">
       <Navigation />
@@ -36,7 +37,7 @@ function DonateContent() {
       <main className="max-w-5xl mx-auto px-4 sm:px-8 pt-8 sm:pt-10 pb-20">
         <section className="mb-16">
           <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight mb-8">
-            Support The Zahir
+            Join The Zahir
           </h1>
           <div className="max-w-3xl space-y-5 text-lg text-neutral-300">
             <p>Help us create meaningful theater and storytelling</p>
@@ -48,6 +49,7 @@ function DonateContent() {
         </section>
 
         <MonthlyMemberships />
+        <YearlyMemberships />
         <OneTimeDonations />
         <CustomDonation />
 
@@ -146,17 +148,17 @@ function LoadingFallback() {
       <Navigation />
       <main className="max-w-5xl mx-auto px-4 sm:px-8 pt-8 sm:pt-10 pb-20">
         <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight mb-8">
-          Support The Zahir
+          Join The Zahir
         </h1>
       </main>
     </div>
   );
 }
 
-export default function DonatePage() {
+export default function JoinPage() {
   return (
     <Suspense fallback={<LoadingFallback />}>
-      <DonateContent />
+      <JoinContent />
     </Suspense>
   );
 }

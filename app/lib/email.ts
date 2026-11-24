@@ -46,32 +46,48 @@ export type DonationEmailPayload = {
   brand?: string | null;
   /** When set, donor email will include "Manage your donation" link (Stripe Customer Portal). */
   manageDonationUrl?: string | null;
+  /** yearly memberships renew annually; monthly is the existing recurring gift. */
+  cadence?: "yearly" | "monthly" | "once";
 };
 
+function cadenceOf(payload: DonationEmailPayload): "yearly" | "monthly" | "once" {
+  if (payload.cadence) return payload.cadence;
+  return payload.isRecurring ? "monthly" : "once";
+}
+
 export async function sendDonorThankYou(payload: DonationEmailPayload): Promise<void> {
-  const { donorEmail, donorName, amountFormatted, isRecurring, eventId, manageDonationUrl } = payload;
-  const subject = `Thank you for your ${isRecurring ? "monthly support" : "donation"} | The Zahir`;
+  const { donorEmail, donorName, amountFormatted, eventId, manageDonationUrl } = payload;
+  const cadence = cadenceOf(payload);
+  const subject =
+    cadence === "yearly"
+      ? "Thank you for your yearly membership | The Zahir"
+      : `Thank you for your ${cadence === "monthly" ? "monthly support" : "donation"} | The Zahir`;
   const name = donorName || "there";
+  const thankYou =
+    cadence === "yearly"
+      ? "Thank you for becoming a yearly member of The Zahir. Your membership helps us create theater and storytelling that brings people into conversation."
+      : cadence === "monthly"
+        ? "Thank you for becoming a monthly supporter of The Zahir. Your recurring gift helps us create theater and storytelling that brings people into conversation."
+        : "Thank you for your donation to The Zahir. Your gift helps us create theater and storytelling that brings people into conversation.";
 
   const textLines = [
     `Hi ${name},`,
     "",
-    isRecurring
-      ? "Thank you for becoming a monthly supporter of The Zahir. Your recurring gift helps us create theater and storytelling that brings people into conversation."
-      : "Thank you for your donation to The Zahir. Your gift helps us create theater and storytelling that brings people into conversation.",
+    thankYou,
     "",
     `Amount: $${amountFormatted}`,
     "",
   ];
-  if (manageDonationUrl && isRecurring) {
-    textLines.push("Manage your donation (update payment method or cancel): " + manageDonationUrl, "");
+  if (manageDonationUrl && cadence !== "once") {
+    const manageLabel = cadence === "yearly" ? "Manage your membership" : "Manage your donation";
+    textLines.push(`${manageLabel} (update payment method or cancel): ` + manageDonationUrl, "");
   }
   textLines.push("If you have any questions, reply to this email or visit our contact page.", "", "— The Zahir");
   const text = textLines.join("\n");
 
   const manageHtml =
-    manageDonationUrl && isRecurring
-      ? `<p><a href="${escapeHtml(manageDonationUrl)}">Manage your donation</a> (update payment method or cancel)</p>`
+    manageDonationUrl && cadence !== "once"
+      ? `<p><a href="${escapeHtml(manageDonationUrl)}">${cadence === "yearly" ? "Manage your membership" : "Manage your donation"}</a> (update payment method or cancel)</p>`
       : "";
 
   const html = `
@@ -80,7 +96,7 @@ export async function sendDonorThankYou(payload: DonationEmailPayload): Promise<
 <head><meta charset="utf-8"></head>
 <body style="font-family: sans-serif; max-width: 560px; margin: 0 auto; padding: 20px;">
   <p>Hi ${escapeHtml(name)},</p>
-  <p>${isRecurring ? "Thank you for becoming a monthly supporter of The Zahir. Your recurring gift helps us create theater and storytelling that brings people into conversation." : "Thank you for your donation to The Zahir. Your gift helps us create theater and storytelling that brings people into conversation."}</p>
+  <p>${escapeHtml(thankYou)}</p>
   <p><strong>Amount: $${escapeHtml(amountFormatted)}</strong></p>
   ${manageHtml}
   <p>If you have any questions, reply to this email or visit our contact page.</p>
@@ -106,7 +122,18 @@ export async function sendAdminDonationNotification(
   if (ADMIN_EMAILS.length === 0) return;
 
   const redactedEmail = redactEmail(payload.donorEmail);
-  const subject = `[Donation] ${kind === "one_time" ? "One-time" : kind === "subscription_created" ? "New monthly" : "Renewal"} $${payload.amountFormatted} — ${redactedEmail} (${payload.eventId.slice(0, 20)}…)`;
+  const cadence = cadenceOf(payload);
+  const kindLabel =
+    kind === "one_time"
+      ? "One-time"
+      : kind === "subscription_created"
+        ? cadence === "yearly"
+          ? "New yearly"
+          : "New monthly"
+        : cadence === "yearly"
+          ? "Yearly renewal"
+          : "Renewal";
+  const subject = `[Donation] ${kindLabel} $${payload.amountFormatted} — ${redactedEmail} (${payload.eventId.slice(0, 20)}…)`;
 
   const stripeLinks: string[] = [];
   if (payload.stripeSessionId) {

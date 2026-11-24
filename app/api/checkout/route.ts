@@ -23,6 +23,19 @@ const ONE_TIME_PRICE_IDS = [
 // Custom adjustable donation price ID (Live Mode). Used with price_data override for custom amount.
 const CUSTOM_DONATION_PRICE_ID = "price_1Sa06yDPFz6EvGtXw9IY9cob";
 
+// Sentinel price id for yearly memberships. Amount and tier are validated below.
+// This is not a Stripe price and must never be retrieved from Stripe.
+const YEARLY_MEMBERSHIP_PRICE_ID = "yearly_membership";
+
+const YEARLY_MEMBERSHIP_TIERS: Record<
+  string,
+  { minCents: number; maxCents: number }
+> = {
+  "Tlön": { minCents: 15000, maxCents: 299900 },
+  Uqbar: { minCents: 300000, maxCents: 2500000 },
+  "Orbis Tertius": { minCents: 2500100, maxCents: 99999999 },
+};
+
 const ENV = process.env.VERCEL_ENV === "production" ? "prod" : "dev";
 
 // Tier labels for metadata (donation_type, tier, source). Used by webhook for emails.
@@ -68,6 +81,36 @@ export async function POST(request: NextRequest) {
     const isSubscription = SUBSCRIPTION_PRICE_IDS.includes(priceId);
     const isCustomDonation = priceId === CUSTOM_DONATION_PRICE_ID;
     const isOneTimePrice = ONE_TIME_PRICE_IDS.includes(priceId);
+    const isYearlyMembership = priceId === YEARLY_MEMBERSHIP_PRICE_ID;
+
+    if (isYearlyMembership) {
+      const tierName = typeof metadata.tier === "string" ? metadata.tier : "";
+      const tierLimits = YEARLY_MEMBERSHIP_TIERS[tierName];
+      const amountCents = parseAmountCents(metadata.customAmount);
+      if (!tierLimits || amountCents == null) {
+        return NextResponse.json(
+          { error: "Choose a yearly membership and enter an amount in its range." },
+          { status: 400 }
+        );
+      }
+      if (amountCents < tierLimits.minCents || amountCents > tierLimits.maxCents) {
+        return NextResponse.json(
+          { error: yearlyRangeError(tierName, tierLimits, amountCents) },
+          { status: 400 }
+        );
+      }
+
+      const donationType = "yearly";
+      const sessionParams = buildYearlyMembershipSessionParams(
+        successUrl,
+        cancelUrl,
+        tierName,
+        amountCents
+      );
+      const session = await stripe.checkout.sessions.create(sessionParams);
+      logChargeCreation("checkout_session", donationType, session.id, null, null, request);
+      return NextResponse.json({ url: session.url });
+    }
 
     // Guard: subscription flow may ONLY use allowlisted subscription prices
     if (isSubscription) {
@@ -133,6 +176,76 @@ export async function POST(request: NextRequest) {
       { status: 500 }
     );
   }
+}
+
+function parseAmountCents(raw: unknown): number | null {
+  const amount = typeof raw === "number" ? raw : typeof raw === "string" ? parseFloat(raw) : NaN;
+  if (!Number.isFinite(amount)) return null;
+  const cents = Math.round(amount * 100);
+  if (cents <= 0) return null;
+  return cents;
+}
+
+function yearlyRangeError(
+  tierName: string,
+  limits: { minCents: number; maxCents: number },
+  amountCents: number
+): string {
+  const min = (limits.minCents / 100).toLocaleString("en-US");
+  if (tierName === "Orbis Tertius") {
+    if (amountCents > limits.maxCents) {
+      return "Please contact us about yearly memberships above $999,999.";
+    }
+    return `Enter an amount of $${min} or more for ${tierName}.`;
+  }
+  const max = (limits.maxCents / 100).toLocaleString("en-US");
+  return `Enter an amount from $${min} to $${max} for ${tierName}.`;
+}
+
+function buildYearlyMembershipSessionParams(
+  successUrl: string,
+  cancelUrl: string,
+  tierName: string,
+  amountCents: number
+): Stripe.Checkout.SessionCreateParams {
+  const metadata = {
+    donation_type: "yearly",
+    tier: tierName,
+    source: "website",
+    environment: ENV,
+    customAmount: (amountCents / 100).toString(),
+  };
+
+  return {
+    mode: "subscription",
+    success_url: successUrl,
+    cancel_url: cancelUrl,
+    line_items: [
+      {
+        price_data: {
+          currency: "usd",
+          product_data: {
+            name: `${tierName} Membership`,
+            description: "Yearly membership in The Zahir",
+          },
+          unit_amount: amountCents,
+          recurring: { interval: "year" },
+        },
+        quantity: 1,
+      },
+    ],
+    subscription_data: { metadata },
+    metadata,
+    custom_fields: [
+      {
+        key: "public_name",
+        label: { type: "custom", custom: "How shall we list your name(s)?" },
+        type: "text",
+        text: { maximum_length: 200 },
+        optional: true,
+      },
+    ],
+  };
 }
 
 function buildSubscriptionSessionParams(

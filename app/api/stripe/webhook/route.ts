@@ -112,7 +112,7 @@ async function buildDonorPayloadFromSession(
 async function getPortalReturnUrl(): Promise<string> {
   const url = process.env.SITE_URL ?? process.env.VERCEL_URL;
   if (url) return url.startsWith("http") ? url : `https://${url}`;
-  return "https://www.the-zahir.org/donate";
+  return "https://www.the-zahir.org/join";
 }
 
 async function handleCheckoutSessionCompleted(
@@ -137,13 +137,15 @@ async function handleCheckoutSessionCompleted(
     isRecurring,
     tier
   );
+  payload.cadence =
+    donationType === "yearly" ? "yearly" : isRecurring ? "monthly" : "once";
 
   if (isRecurring && payload.stripeCustomerId) {
     try {
       const returnUrl = await getPortalReturnUrl();
       const portalSession = await stripe.billingPortal.sessions.create({
         customer: payload.stripeCustomerId,
-        return_url: returnUrl.endsWith("/donate") ? returnUrl : `${returnUrl}/donate`,
+        return_url: returnUrl.endsWith("/join") ? returnUrl : `${returnUrl}/join`,
       });
       payload.manageDonationUrl = portalSession.url;
     } catch (e) {
@@ -189,10 +191,12 @@ async function handleInvoicePaid(stripe: Stripe, invoice: Stripe.Invoice, eventI
   const currency = (invoice.currency ?? "usd").toLowerCase();
 
   let tier: string | null = null;
+  let donationType: string | null = null;
   if (subscriptionId) {
     try {
       const sub = await stripe.subscriptions.retrieve(subscriptionId);
       tier = (sub.metadata?.tier as string) ?? null;
+      donationType = (sub.metadata?.donation_type as string) ?? null;
     } catch (_) {
       /* ignore */
     }
@@ -205,6 +209,7 @@ async function handleInvoicePaid(stripe: Stripe, invoice: Stripe.Invoice, eventI
     amountCents,
     currency,
     isRecurring: true,
+    cadence: donationType === "yearly" ? "yearly" : "monthly",
     tier,
     stripeSessionId: null,
     stripeInvoiceId: invoice.id,
@@ -220,7 +225,7 @@ async function handleInvoicePaid(stripe: Stripe, invoice: Stripe.Invoice, eventI
       const returnUrl = await getPortalReturnUrl();
       const portalSession = await stripe.billingPortal.sessions.create({
         customer: customerId,
-        return_url: returnUrl.endsWith("/donate") ? returnUrl : `${returnUrl}/donate`,
+        return_url: returnUrl.endsWith("/join") ? returnUrl : `${returnUrl}/join`,
       });
       payload.manageDonationUrl = portalSession.url;
     } catch (e) {

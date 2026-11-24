@@ -159,15 +159,15 @@ export default function Support() {
             </p>
             <div className="text-lg">
               <Link
-                href="/donate"
+                href="/join"
                 className="font-semibold text-[#e6ad06] hover:underline"
               >
-                → Donate to The Zahir
+                → Join The Zahir
               </Link>
             </div>
             <div className="text-lg">
               <Link
-                href="/donate#founding-donors-circle"
+                href="/join#founding-donors-circle"
                 className="font-semibold text-[#e6ad06] hover:underline"
               >
                 → Join the Founding Donors Circle

@@ -2,8 +2,8 @@
  * Helper function to initiate Stripe Checkout
  * @param priceId - The Stripe Price ID
  * @param metadata - Optional metadata to pass to the checkout session
- * @param successUrl - Optional custom success URL (defaults to /donate)
- * @param cancelUrl - Optional custom cancel URL (defaults to /donate)
+ * @param successUrl - Optional custom success URL (defaults to /join)
+ * @param cancelUrl - Optional custom cancel URL (defaults to /join)
  */
 export async function startCheckout(
   priceId: string,
@@ -20,8 +20,8 @@ export async function startCheckout(
       },
       body: JSON.stringify({
         priceId,
-        successUrl: successUrl || `${baseUrl}/donate?success=true`,
-        cancelUrl: cancelUrl || `${baseUrl}/donate?canceled=true`,
+        successUrl: successUrl || `${baseUrl}/join?success=true`,
+        cancelUrl: cancelUrl || `${baseUrl}/join?canceled=true`,
         metadata: metadata || {},
       }),
     });

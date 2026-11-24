@@ -30,7 +30,7 @@ export async function POST(request: NextRequest) {
     const baseUrl = request.nextUrl.origin;
     const session = await stripe.billingPortal.sessions.create({
       customer: customerId,
-      return_url: returnUrl ?? `${baseUrl}/donate`,
+      return_url: returnUrl ?? `${baseUrl}/join`,
     });
 
     return NextResponse.json({ url: session.url });

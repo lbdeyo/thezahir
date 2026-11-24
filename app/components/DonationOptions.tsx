@@ -9,36 +9,84 @@ const MEMBERSHIP_TIERS = [
     name: "Friend of the Zahir",
     price: "$5",
     priceId: "price_1SZzqwDPFz6EvGtX59K3i39M",
-    description: "Support our mission with a monthly contribution",
+    benefits: ["Behind-the-scenes updates", "Recognition as a member"],
     paymentLink: "https://share-na2.hsforms.com/1vu1HM6rRRj2KijLox0ojCQ41ngya",
   },
   {
     name: "Supporter of The Zahir",
     price: "$10",
     priceId: "price_1SZztVDPFz6EvGtXpRo59YuH",
-    description: "Help us create meaningful theater and storytelling",
+    benefits: ["Behind-the-scenes updates", "Early access to tickets"],
     paymentLink: "https://share-na2.hsforms.com/1bzHh2MZ8QM6QJMKqKzbAZQ41ngya",
   },
   {
     name: "Patron of The Zahir",
     price: "$25",
     priceId: "price_1SZzuiDPFz6EvGtXYESbd263",
-    description: "Sustain our artistic endeavors with your generous support",
+    benefits: ["Early access to tickets", "Recognition on our website"],
     paymentLink: "https://share-na2.hsforms.com/1V88b1LFXQ4e6HlYSgsp_kA41ngya",
   },
   {
     name: "Champion of The Zahir",
     price: "$50",
     priceId: "price_1SZzvNDPFz6EvGtXP9Oj7yiW",
-    description: "Make a significant impact on our creative projects",
+    benefits: [
+      "Recognition on our website",
+      "Program acknowledgment for major productions",
+    ],
     paymentLink: "https://share-na2.hsforms.com/13Hb7dLFETouzVG1mdxOGVQ41ngya",
   },
   {
     name: "Producer Circle",
     price: "$100",
     priceId: "price_1SZzvpDPFz6EvGtXtxEB39Fo",
-    description: "Join our exclusive circle of major supporters",
+    benefits: [
+      "Program acknowledgment for major productions",
+      "The closest look at work in development",
+    ],
     paymentLink: "https://share-na2.hsforms.com/1QX8kkO8JR4WWEPaPnpTisw41ngya",
+  },
+];
+
+const YEARLY_MEMBERSHIPS = [
+  {
+    name: "Tlön",
+    rangeLabel: "$150–$2,999",
+    min: 150,
+    max: 2999,
+    benefits: [
+      "Behind-the-scenes updates",
+      "Early access to tickets",
+      "Recognition on our website",
+    ],
+  },
+  {
+    name: "Uqbar",
+    rangeLabel: "$3,000–$25,000",
+    min: 3000,
+    max: 25000,
+    benefits: [
+      "Up to four house seats, held until a set date before each production",
+      "A rehearsal or designer run for two",
+      "A script or the season plan before it is public",
+      "A gathering with the cast and director after opening",
+      "Program credit, and your name listed with Uqbar Members",
+      "A yearly note from the artistic director",
+    ],
+  },
+  {
+    name: "Orbis Tertius",
+    rangeLabel: "$25,001+",
+    min: 25001,
+    max: null,
+    benefits: [
+      "Every Uqbar benefit",
+      "Credit for underwriting a production, or costumes, music, or a workshop",
+      "Opening-night acknowledgment from the stage",
+      "A private reading of a play in development, with a few guests",
+      "A yearly briefing with artistic leadership on the season ahead",
+      "Your name on a workshop series, a new-play fund, or a seat in the house",
+    ],
   },
 ];
 
@@ -124,33 +172,42 @@ export function DonationStatusAlert() {
 }
 
 export function MonthlyMemberships({
-  returnPath = "/donate",
+  returnPath = "/join",
 }: {
   returnPath?: string;
 }) {
   return (
     <section className="mb-16">
       <h2 className="text-3xl sm:text-4xl font-bold tracking-tight mb-6">
-        Monthly Membership Tiers
+        Monthly Memberships
       </h2>
-      <p className="text-lg text-neutral-300 mb-8 max-w-3xl">
-        Join our community of supporters with a recurring monthly donation
-      </p>
+      <div className="max-w-3xl space-y-5 text-lg text-neutral-300 mb-8">
+        <p>
+          Become a member of The Zahir. Your monthly membership sustains new
+          work onstage, and it includes benefits that bring you closer to the
+          company.
+        </p>
+        <p>Higher memberships deepen your access and recognition.</p>
+      </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         {MEMBERSHIP_TIERS.map((tier) => (
           <div
             key={tier.priceId}
-            className="rounded-lg border border-white/10 bg-black p-6"
+            className="rounded-lg border border-white/10 bg-black p-6 flex flex-col"
           >
             <h3 className="text-xl font-bold text-white mb-2">{tier.name}</h3>
-            <p className="text-3xl font-bold text-white mb-3">
+            <p className="text-3xl font-bold text-white mb-4">
               {tier.price}
               <span className="text-lg font-normal text-neutral-300">
                 /month
               </span>
             </p>
-            <p className="text-neutral-300 mb-5">{tier.description}</p>
+            <ul className="list-disc list-inside space-y-2 text-neutral-300 mb-5">
+              {tier.benefits.map((benefit) => (
+                <li key={benefit}>{benefit}</li>
+              ))}
+            </ul>
             <button
               onClick={() => {
                 if (tier.paymentLink) {
@@ -159,7 +216,7 @@ export function MonthlyMemberships({
                   beginCheckout(tier.priceId, returnPath);
                 }
               }}
-              className="w-full bg-[#e6ad06] px-7 py-3 font-bold uppercase tracking-wide text-black hover:bg-white transition-colors"
+              className="mt-auto w-full bg-[#e6ad06] px-7 py-3 font-bold uppercase tracking-wide text-black hover:bg-white transition-colors"
             >
               Join
             </button>
@@ -170,8 +227,125 @@ export function MonthlyMemberships({
   );
 }
 
+function yearlyAmountMessage(tier: (typeof YEARLY_MEMBERSHIPS)[number]) {
+  const min = tier.min.toLocaleString("en-US");
+  if (tier.max == null) {
+    return `Enter an amount of $${min} or more for ${tier.name}`;
+  }
+  return `Enter an amount from $${min} to $${tier.max.toLocaleString("en-US")} for ${tier.name}`;
+}
+
+export function YearlyMemberships({
+  returnPath = "/join",
+}: {
+  returnPath?: string;
+}) {
+  const [amounts, setAmounts] = useState<Record<string, string>>({});
+  const [processingTier, setProcessingTier] = useState<string | null>(null);
+
+  const joinYearly = async (tier: (typeof YEARLY_MEMBERSHIPS)[number]) => {
+    const amount = parseFloat(amounts[tier.name] ?? "");
+    const cents = Math.round(amount * 100);
+    if (Number.isFinite(amount) && cents > 99999999) {
+      alert("Please contact us about yearly memberships above $999,999.");
+      return;
+    }
+    const aboveMin = Number.isFinite(amount) && cents >= tier.min * 100;
+    const withinMax = tier.max == null || cents <= tier.max * 100;
+    if (!aboveMin || !withinMax) {
+      alert(yearlyAmountMessage(tier));
+      return;
+    }
+
+    setProcessingTier(tier.name);
+    try {
+      await beginCheckout("yearly_membership", returnPath, {
+        tier: tier.name,
+        customAmount: amount.toString(),
+        interval: "year",
+      });
+    } catch (error) {
+      console.error("Error starting yearly membership:", error);
+    } finally {
+      setProcessingTier(null);
+    }
+  };
+
+  return (
+    <section className="mb-16">
+      <h2 className="text-3xl sm:text-4xl font-bold tracking-tight mb-6">
+        Yearly Memberships
+      </h2>
+      <div className="max-w-3xl space-y-5 text-lg text-neutral-300 mb-8">
+        <p>
+          Join for the year. Choose Tlön, Uqbar, or Orbis Tertius and set your
+          membership within that range. Your membership renews annually, and it
+          includes benefits that bring you closer to the company.
+        </p>
+      </div>
+
+      <div className="grid gap-6 lg:grid-cols-3">
+        {YEARLY_MEMBERSHIPS.map((tier) => {
+          const inputId = `yearly-${tier.name}`;
+          const isProcessing = processingTier === tier.name;
+          return (
+            <div
+              key={tier.name}
+              className="rounded-lg border border-white/10 bg-black p-6 flex flex-col"
+            >
+              <h3 className="text-xl font-bold text-white mb-2">{tier.name}</h3>
+              <p className="text-2xl font-bold text-white leading-tight">
+                {tier.rangeLabel}
+              </p>
+              <p className="text-base text-neutral-300 mb-4">per year</p>
+              <ul className="list-disc list-inside space-y-2 text-neutral-300 mb-5">
+                {tier.benefits.map((benefit) => (
+                  <li key={benefit}>{benefit}</li>
+                ))}
+              </ul>
+              <div className="mt-auto space-y-3">
+                <label htmlFor={inputId} className="sr-only">
+                  {tier.name} yearly amount
+                </label>
+                <div className="relative">
+                  <span className="absolute left-4 top-1/2 -translate-y-1/2 text-white/50 font-semibold">
+                    $
+                  </span>
+                  <input
+                    id={inputId}
+                    type="number"
+                    min={tier.min}
+                    max={tier.max ?? undefined}
+                    step="1"
+                    value={amounts[tier.name] ?? ""}
+                    onChange={(e) =>
+                      setAmounts((current) => ({
+                        ...current,
+                        [tier.name]: e.target.value,
+                      }))
+                    }
+                    placeholder="Enter amount"
+                    className="w-full pl-8 pr-4 py-3 bg-transparent border border-white/25 text-white placeholder:text-white/50 focus:outline-none focus:border-[#e6ad06] focus:ring-1 focus:ring-[#e6ad06]"
+                  />
+                </div>
+                <button
+                  onClick={() => joinYearly(tier)}
+                  disabled={isProcessing || !(amounts[tier.name] ?? "").trim()}
+                  className="w-full bg-[#e6ad06] px-7 py-3 font-bold uppercase tracking-wide text-black hover:bg-white transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                >
+                  {isProcessing ? "Processing..." : "Join"}
+                </button>
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    </section>
+  );
+}
+
 export function OneTimeDonations({
-  returnPath = "/donate",
+  returnPath = "/join",
 }: {
   returnPath?: string;
 }) {
@@ -206,7 +380,7 @@ export function OneTimeDonations({
 }
 
 export function CustomDonation({
-  returnPath = "/donate",
+  returnPath = "/join",
 }: {
   returnPath?: string;
 }) {
@@ -275,7 +449,7 @@ export function CustomDonation({
 }
 
 export function FoundingDonorOptions({
-  returnPath = "/donate",
+  returnPath = "/join",
 }: {
   returnPath?: string;
 }) {

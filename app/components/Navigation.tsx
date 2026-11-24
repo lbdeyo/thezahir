@@ -46,10 +46,10 @@ export default function Navigation() {
               </Link>
             ))}
             <Link
-              href="/donate"
+              href="/join"
               className="rounded-full bg-[#e6ad06] px-5 py-1.5 text-[15px] font-semibold text-black hover:bg-white transition-colors"
             >
-              donate
+              join
             </Link>
           </nav>
 
@@ -91,11 +91,11 @@ export default function Navigation() {
               </Link>
             ))}
             <Link
-              href="/donate"
+              href="/join"
               className="self-start rounded-full bg-[#e6ad06] px-6 py-2 text-lg font-semibold text-black hover:bg-white transition-colors"
               onClick={toggleMenu}
             >
-              donate
+              join
             </Link>
           </nav>
         )}

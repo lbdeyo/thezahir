@@ -7,7 +7,12 @@ const nextConfig: NextConfig = {
     return [
       {
         source: "/founding-donors-circle",
-        destination: "/donate#founding-donors-circle",
+        destination: "/join#founding-donors-circle",
+        permanent: true,
+      },
+      {
+        source: "/donate",
+        destination: "/join",
         permanent: true,
       },
     ];

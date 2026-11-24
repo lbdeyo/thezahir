@@ -209,7 +209,7 @@ async function main() {
       });
       console.log('You\'ll need to update the price IDs in your code.');
       console.log('Files to update:');
-      console.log('  - app/donate/page.tsx');
+      console.log('  - app/join/page.tsx');
       console.log('  - app/api/checkout/route.ts\n');
     } else {
       console.log('✅ All price IDs match! You\'re good to go.\n');
