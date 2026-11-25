@@ -6,13 +6,6 @@ import { startCheckout } from "../lib/startCheckout";
 
 const MEMBERSHIP_TIERS = [
   {
-    name: "Friend of the Zahir",
-    price: "$5",
-    priceId: "price_1SZzqwDPFz6EvGtX59K3i39M",
-    benefits: ["Behind-the-scenes updates", "Recognition as a member"],
-    paymentLink: "https://share-na2.hsforms.com/1vu1HM6rRRj2KijLox0ojCQ41ngya",
-  },
-  {
     name: "Supporter of The Zahir",
     price: "$10",
     priceId: "price_1SZztVDPFz6EvGtXpRo59YuH",
@@ -51,8 +44,8 @@ const MEMBERSHIP_TIERS = [
 const YEARLY_MEMBERSHIPS = [
   {
     name: "Tlön",
-    rangeLabel: "$150–$2,999",
-    min: 150,
+    rangeLabel: "$1,500–$2,999",
+    min: 1500,
     max: 2999,
     benefits: [
       "Behind-the-scenes updates",

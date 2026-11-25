@@ -38,12 +38,6 @@ const stripe = new Stripe(env.STRIPE_SECRET_KEY, {
 // Monthly Membership Tiers
 const membershipTiers = [
   {
-    name: 'Friend of the Zahir',
-    description: 'Support our mission with a monthly contribution',
-    price: 500, // $5.00 in cents
-    priceId: 'price_1SZzvIDPFz6EvGtXKVXKcEAv',
-  },
-  {
     name: 'Supporter of The Zahir',
     description: 'Help us create meaningful theater and storytelling',
     price: 1000, // $10.00 in cents

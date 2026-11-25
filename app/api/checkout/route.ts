@@ -6,7 +6,6 @@ const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!);
 // Subscription price IDs (monthly membership tiers - Live Mode)
 // ONLY these may be used with mode: "subscription". One-time must never use these.
 const SUBSCRIPTION_PRICE_IDS = [
-  "price_1SZzqwDPFz6EvGtX59K3i39M", // Friend - $5/mo
   "price_1SZztVDPFz6EvGtXpRo59YuH", // Supporter - $10/mo
   "price_1SZzuiDPFz6EvGtXYESbd263", // Patron - $25/mo
   "price_1SZzvNDPFz6EvGtXP9Oj7yiW", // Champion - $50/mo
@@ -31,7 +30,7 @@ const YEARLY_MEMBERSHIP_TIERS: Record<
   string,
   { minCents: number; maxCents: number }
 > = {
-  "Tlön": { minCents: 15000, maxCents: 299900 },
+  "Tlön": { minCents: 150000, maxCents: 299900 },
   Uqbar: { minCents: 300000, maxCents: 2500000 },
   "Orbis Tertius": { minCents: 2500100, maxCents: 99999999 },
 };
@@ -40,11 +39,10 @@ const ENV = process.env.VERCEL_ENV === "production" ? "prod" : "dev";
 
 // Tier labels for metadata (donation_type, tier, source). Used by webhook for emails.
 const SUBSCRIPTION_TIERS: Record<string, string> = {
-  [SUBSCRIPTION_PRICE_IDS[0]]: "5",
-  [SUBSCRIPTION_PRICE_IDS[1]]: "10",
-  [SUBSCRIPTION_PRICE_IDS[2]]: "25",
-  [SUBSCRIPTION_PRICE_IDS[3]]: "50",
-  [SUBSCRIPTION_PRICE_IDS[4]]: "100",
+  [SUBSCRIPTION_PRICE_IDS[0]]: "10",
+  [SUBSCRIPTION_PRICE_IDS[1]]: "25",
+  [SUBSCRIPTION_PRICE_IDS[2]]: "50",
+  [SUBSCRIPTION_PRICE_IDS[3]]: "100",
 };
 const ONE_TIME_TIERS: Record<string, string> = {
   [ONE_TIME_PRICE_IDS[0]]: "25",
