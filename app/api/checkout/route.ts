@@ -6,7 +6,6 @@ const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!);
 // Subscription price IDs (monthly membership tiers - Live Mode)
 // ONLY these may be used with mode: "subscription". One-time must never use these.
 const SUBSCRIPTION_PRICE_IDS = [
-  "price_1SZztVDPFz6EvGtXpRo59YuH", // Supporter - $10/mo
   "price_1SZzuiDPFz6EvGtXYESbd263", // Patron - $25/mo
   "price_1SZzvNDPFz6EvGtXP9Oj7yiW", // Champion - $50/mo
   "price_1SZzvpDPFz6EvGtXtxEB39Fo", // Producer Circle - $100/mo
@@ -39,10 +38,9 @@ const ENV = process.env.VERCEL_ENV === "production" ? "prod" : "dev";
 
 // Tier labels for metadata (donation_type, tier, source). Used by webhook for emails.
 const SUBSCRIPTION_TIERS: Record<string, string> = {
-  [SUBSCRIPTION_PRICE_IDS[0]]: "10",
-  [SUBSCRIPTION_PRICE_IDS[1]]: "25",
-  [SUBSCRIPTION_PRICE_IDS[2]]: "50",
-  [SUBSCRIPTION_PRICE_IDS[3]]: "100",
+  [SUBSCRIPTION_PRICE_IDS[0]]: "25",
+  [SUBSCRIPTION_PRICE_IDS[1]]: "50",
+  [SUBSCRIPTION_PRICE_IDS[2]]: "100",
 };
 const ONE_TIME_TIERS: Record<string, string> = {
   [ONE_TIME_PRICE_IDS[0]]: "25",
@@ -152,7 +150,9 @@ export async function POST(request: NextRequest) {
     }
 
     const donationType = "one_time";
-    const tier = getTier(priceId, false, isCustomDonation);
+    const tier = isCustomDonation
+      ? presetOneTimeTier(metadata.customAmount)
+      : getTier(priceId, false, false);
     const sessionParams = buildOneTimeSessionParams(
       successUrl,
       cancelUrl,
@@ -174,6 +174,19 @@ export async function POST(request: NextRequest) {
       { status: 500 }
     );
   }
+}
+
+function presetOneTimeTier(raw: unknown): string {
+  const amount = typeof raw === "number" ? raw : typeof raw === "string" ? parseFloat(raw) : NaN;
+  if (amount === 500) return "500";
+  if (amount === 1000) return "1000";
+  return "custom";
+}
+
+function oneTimeProductName(amount: number): string {
+  if (amount === 500) return "One-time Donation - $500";
+  if (amount === 1000) return "One-time Donation - $1,000";
+  return "Custom Donation";
 }
 
 function parseAmountCents(raw: unknown): number | null {
@@ -320,7 +333,7 @@ function buildOneTimeSessionParams(
           price_data: {
             currency: "usd",
             product_data: {
-              name: "Custom Donation",
+              name: oneTimeProductName(customAmount),
             },
             unit_amount: Math.round(customAmount * 100),
             // no recurring - one-time only

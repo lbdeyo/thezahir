@@ -165,14 +165,6 @@ export default function Support() {
                 → Join The Zahir
               </Link>
             </div>
-            <div className="text-lg">
-              <Link
-                href="/join#founding-donors-circle"
-                className="font-semibold text-[#e6ad06] hover:underline"
-              >
-                → Join the Founding Donors Circle
-              </Link>
-            </div>
           </div>
         </section>
       </main>

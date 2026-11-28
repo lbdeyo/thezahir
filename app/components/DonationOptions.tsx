@@ -6,13 +6,6 @@ import { startCheckout } from "../lib/startCheckout";
 
 const MEMBERSHIP_TIERS = [
   {
-    name: "Supporter of The Zahir",
-    price: "$10",
-    priceId: "price_1SZztVDPFz6EvGtXpRo59YuH",
-    benefits: ["Behind-the-scenes updates", "Early access to tickets"],
-    paymentLink: "https://share-na2.hsforms.com/1bzHh2MZ8QM6QJMKqKzbAZQ41ngya",
-  },
-  {
     name: "Patron of The Zahir",
     price: "$25",
     priceId: "price_1SZzuiDPFz6EvGtXYESbd263",
@@ -99,40 +92,19 @@ const ONE_TIME_DONATIONS = [
     priceId: "price_1Sa01HDPFz6EvGtXJdOXyDsY",
     paymentLink: "https://share-na2.hsforms.com/18-d73wuwSDeTRmr3HKiv6A41ngya",
   },
-];
-
-const CUSTOM_DONATION_PRICE_ID = "price_1Sa06yDPFz6EvGtXw9IY9cob";
-
-const FOUNDING_DONOR_TIERS = [
-  {
-    amount: "$250",
-    amountValue: 250,
-    label: "Give $250",
-    tier: "Founding Donor (Entry Level)",
-    paymentLink: "https://share-na2.hsforms.com/1CpJYp-IMSbmwstGz-Z3JWg41ngya",
-  },
   {
     amount: "$500",
+    priceId: "one_time_500",
     amountValue: 500,
-    label: "Give $500",
-    tier: "Founding Donor",
-    paymentLink: "https://share-na2.hsforms.com/19Dck0buoTOu-RHiHkXYLSA41ngya",
   },
   {
     amount: "$1,000",
+    priceId: "one_time_1000",
     amountValue: 1000,
-    label: "Give $1,000",
-    tier: "Founding Donor",
-    paymentLink: "https://share-na2.hsforms.com/1CuU3_M3WTS6LOp3ZufMEsg41ngya",
-  },
-  {
-    amount: "$2,500",
-    amountValue: 2500,
-    label: "Give $2,500",
-    tier: "Leadership Founding Donor",
-    paymentLink: "https://share-na2.hsforms.com/1BmSo2WuZSBOqajIHqTo70Q41ngya",
   },
 ];
+
+const CUSTOM_DONATION_PRICE_ID = "price_1Sa06yDPFz6EvGtXw9IY9cob";
 
 function beginCheckout(
   priceId: string,
@@ -358,6 +330,10 @@ export function OneTimeDonations({
             onClick={() => {
               if (donation.paymentLink) {
                 window.location.href = donation.paymentLink;
+              } else if (donation.amountValue) {
+                beginCheckout(CUSTOM_DONATION_PRICE_ID, returnPath, {
+                  customAmount: donation.amountValue.toString(),
+                });
               } else {
                 beginCheckout(donation.priceId, returnPath);
               }
@@ -438,116 +414,5 @@ export function CustomDonation({
         </button>
       </div>
     </section>
-  );
-}
-
-export function FoundingDonorOptions({
-  returnPath = "/join",
-}: {
-  returnPath?: string;
-}) {
-  const [foundingCustomAmount, setFoundingCustomAmount] = useState("");
-  const [isFoundingProcessing, setIsFoundingProcessing] = useState(false);
-
-  const handleFoundingCustomDonation = async () => {
-    const amount = parseFloat(foundingCustomAmount);
-    if (isNaN(amount) || amount < 250) {
-      alert(
-        "Please enter a minimum donation of $250 to join the Founding Donors Circle",
-      );
-      return;
-    }
-
-    setIsFoundingProcessing(true);
-    try {
-      await beginCheckout(CUSTOM_DONATION_PRICE_ID, returnPath, {
-        customAmount: amount.toString(),
-      });
-    } catch (error) {
-      console.error("Error starting custom donation:", error);
-    } finally {
-      setIsFoundingProcessing(false);
-    }
-  };
-
-  return (
-    <>
-      <h2 className="text-3xl sm:text-4xl font-bold tracking-tight mb-6">
-        Founding Donors Circle
-      </h2>
-      <div className="max-w-3xl space-y-5 text-lg text-neutral-300 mb-8">
-        <p className="font-semibold text-white">
-          Help launch a new home for bold, intelligent storytelling
-        </p>
-        <p>
-          Join the Founding Donors Circle by making a gift of $250 or more.
-          Your support at this early stage plays a direct role in building The
-          Zahir&apos;s future.
-        </p>
-      </div>
-
-      <h3 className="text-2xl font-bold text-white mb-6">Join the Circle</h3>
-
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-12">
-        {FOUNDING_DONOR_TIERS.map((tier) => (
-          <button
-            key={tier.amountValue}
-            onClick={() => {
-              if (tier.paymentLink) {
-                window.location.href = tier.paymentLink;
-              } else {
-                beginCheckout(CUSTOM_DONATION_PRICE_ID, returnPath, {
-                  customAmount: tier.amountValue.toString(),
-                });
-              }
-            }}
-            className="rounded-lg border border-[#e6ad06]/60 bg-black p-6 text-left hover:bg-white/5 transition-colors"
-          >
-            <div className="text-xl font-bold text-white mb-1">{tier.label}</div>
-            <div className="text-neutral-300"> {tier.tier}</div>
-          </button>
-        ))}
-      </div>
-
-      <div className="rounded-lg border border-white/10 bg-white/5 p-6 mb-12">
-        <h3 className="text-2xl font-bold text-white mb-4">
-          Custom Donation Amount
-        </h3>
-        <p className="text-lg text-neutral-300 mb-6">
-          Enter any amount you&apos;d like to donate (minimum $250 for Founding
-          Donor&apos;s Circle)
-        </p>
-
-        <div className="flex flex-col sm:flex-row gap-4 max-w-md">
-          <div className="flex-1">
-            <label htmlFor="foundingCustomAmount" className="sr-only">
-              Custom donation amount
-            </label>
-            <div className="relative">
-              <span className="absolute left-4 top-1/2 -translate-y-1/2 text-white/50 font-semibold">
-                $
-              </span>
-              <input
-                id="foundingCustomAmount"
-                type="number"
-                min="250"
-                step="0.01"
-                value={foundingCustomAmount}
-                onChange={(e) => setFoundingCustomAmount(e.target.value)}
-                placeholder="Enter amount"
-                className="w-full pl-8 pr-4 py-3 bg-transparent border border-white/25 text-white placeholder:text-white/50 focus:outline-none focus:border-[#e6ad06] focus:ring-1 focus:ring-[#e6ad06]"
-              />
-            </div>
-          </div>
-          <button
-            onClick={handleFoundingCustomDonation}
-            disabled={isFoundingProcessing || !foundingCustomAmount}
-            className="bg-[#e6ad06] px-7 py-3 font-bold uppercase tracking-wide text-black hover:bg-white transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
-          >
-            {isFoundingProcessing ? "Processing..." : "Donate"}
-          </button>
-        </div>
-      </div>
-    </>
   );
 }

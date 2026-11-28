@@ -5,7 +5,6 @@ import { Suspense } from "react";
 import {
   CustomDonation,
   DonationStatusAlert,
-  FoundingDonorOptions,
   MonthlyMemberships,
   OneTimeDonations,
   YearlyMemberships,
@@ -53,62 +52,7 @@ function JoinContent() {
         <OneTimeDonations />
         <CustomDonation />
 
-        {/* Founding Donors Circle */}
         <section id="founding-donors-circle">
-          <FoundingDonorOptions />
-
-          <h3 className="text-2xl font-bold text-white mb-4">
-            Why Your Gift Matters
-          </h3>
-          <div className="max-w-3xl space-y-5 text-lg text-neutral-300 mb-10">
-            <p>
-              The Zahir is a new Austin-based nonprofit dedicated to bold,
-              conversation-driven storytelling. As we develop our next slate of
-              plays, including <i>Oversight</i> and a remount of{" "}
-              <i>Apprehension</i>, Founding Donors help us:
-            </p>
-            <ul className="list-disc list-inside space-y-2">
-              <li>Fund readings, workshops, and rehearsals</li>
-              <li>Pay artists fairly</li>
-              <li>Build the infrastructure of a lasting arts organization</li>
-            </ul>
-            <p>
-              Your support now has outsize impact. You&apos;re helping establish
-              an institution at its very beginning.
-            </p>
-          </div>
-
-          <h3 className="text-2xl font-bold text-white mb-4">
-            Founding Donor Benefits
-          </h3>
-          <div className="max-w-3xl space-y-5 text-lg text-neutral-300 mb-10">
-            <p>All Founding Donors receive:</p>
-            <ul className="list-disc list-inside space-y-2">
-              <li>Recognition on our website</li>
-              <li>Early access to tickets</li>
-              <li>Behind-the-scenes updates</li>
-              <li>Program acknowledgment for major productions</li>
-            </ul>
-            <p>Higher giving simply deepens your impact.</p>
-          </div>
-
-          <h3 className="text-2xl font-bold text-white mb-4">
-            Be Part of the Beginning
-          </h3>
-          <div className="max-w-3xl space-y-5 text-lg text-neutral-300 mb-12">
-            <p>
-              The Zahir is built on the belief that stories matter: stories that
-              challenge certainty, spark conversation, and bring people
-              together.
-            </p>
-            <p>
-              By joining the Founding Donors Circle, you&apos;re helping create
-              a new home for this work in Austin.
-            </p>
-            <p>Thank you for helping us build The Zahir.</p>
-          </div>
-
-          {/* Founding Donors Section */}
           <div className="rounded-lg border border-white/10 bg-black p-6 sm:p-8">
             <h3 className="text-2xl font-bold text-white mb-4">
               The Zahir&apos;s Founding Donors Circle
