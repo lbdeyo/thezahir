@@ -44,6 +44,7 @@ const YEARLY_MEMBERSHIPS = [
       "Behind-the-scenes updates",
       "Early access to tickets",
       "Recognition on our website",
+      "A yearly note from the artistic director",
     ],
   },
   {
@@ -71,6 +72,7 @@ const YEARLY_MEMBERSHIPS = [
       "Opening-night acknowledgment from the stage",
       "A private reading of a play in development, with a few guests",
       "A yearly briefing with artistic leadership on the season ahead",
+      "A yearly note from the artistic director",
       "Your name on a workshop series, a new-play fund, or a seat in the house",
     ],
   },
@@ -155,7 +157,7 @@ export function MonthlyMemberships({
         <p>Higher memberships deepen your access and recognition.</p>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
         {MEMBERSHIP_TIERS.map((tier) => (
           <div
             key={tier.priceId}

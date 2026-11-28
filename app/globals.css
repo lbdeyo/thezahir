@@ -43,9 +43,10 @@ body {
   visibility: hidden;
 }
 
-/* Center last item in 2-column grid when it's alone (odd number of items) */
+/* Center last item in a 2-column grid when it's alone.
+   Skip grids that switch to 3 columns, or the last card wraps. */
 @media (min-width: 640px) {
-  .grid.grid-cols-1 > *:last-child:nth-child(odd) {
+  .grid.grid-cols-1:not([class*="grid-cols-3"]) > *:last-child:nth-child(odd) {
     grid-column: span 2;
     justify-self: center;
     max-width: 50%;
