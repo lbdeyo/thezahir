@@ -140,11 +140,13 @@ export function DonationStatusAlert() {
 
 export function MonthlyMemberships({
   returnPath = "/join",
+  id,
 }: {
   returnPath?: string;
+  id?: string;
 }) {
   return (
-    <section className="mb-16">
+    <section id={id} className={id ? "mb-16 scroll-mt-20" : "mb-16"}>
       <h2 className="text-3xl sm:text-4xl font-bold tracking-tight mb-6">
         Monthly Memberships
       </h2>
@@ -204,8 +206,10 @@ function yearlyAmountMessage(tier: (typeof YEARLY_MEMBERSHIPS)[number]) {
 
 export function YearlyMemberships({
   returnPath = "/join",
+  id,
 }: {
   returnPath?: string;
+  id?: string;
 }) {
   const [amounts, setAmounts] = useState<Record<string, string>>({});
   const [processingTier, setProcessingTier] = useState<string | null>(null);
@@ -239,7 +243,7 @@ export function YearlyMemberships({
   };
 
   return (
-    <section className="mb-16">
+    <section id={id} className={id ? "mb-16 scroll-mt-20" : "mb-16"}>
       <h2 className="text-3xl sm:text-4xl font-bold tracking-tight mb-6">
         Yearly Memberships
       </h2>
@@ -313,11 +317,13 @@ export function YearlyMemberships({
 
 export function OneTimeDonations({
   returnPath = "/join",
+  id,
 }: {
   returnPath?: string;
+  id?: string;
 }) {
   return (
-    <section className="mb-16">
+    <section id={id} className={id ? "mb-16 scroll-mt-20" : "mb-16"}>
       <h2 className="text-3xl sm:text-4xl font-bold tracking-tight mb-6">
         One-Time Donations
       </h2>
