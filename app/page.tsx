@@ -31,6 +31,61 @@ export default function Home() {
           </Link>
         </section>
 
+        {/* Coming soon */}
+        <section className="pb-16 sm:pb-24">
+          <div className="flex items-center gap-4 mb-6">
+            <h2 className="text-sm font-semibold uppercase tracking-[0.25em] text-[#e6ad06] whitespace-nowrap">
+              Coming soon
+            </h2>
+            <div className="h-px flex-1 bg-[#e6ad06]/40" />
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-5 overflow-hidden rounded-lg border border-white/10 bg-black">
+            <div className="md:col-span-3 relative aspect-square md:aspect-auto md:min-h-[360px]">
+              <Image
+                src="/img/minotaur/minotaur-reading.jpg"
+                alt="A bronze bull, artwork for The Minotaur"
+                fill
+                className="object-cover object-[center_35%]"
+                sizes="(min-width: 768px) 60vw, 100vw"
+              />
+            </div>
+            <div className="md:col-span-2 p-8 sm:p-10 flex flex-col justify-center gap-4">
+              <p className="text-sm uppercase tracking-[0.2em] text-neutral-400">
+                By L.B. Deyo
+              </p>
+              <h3 className="text-4xl sm:text-5xl font-bold tracking-tight">
+                The Minotaur
+              </h3>
+              <p className="text-neutral-300">
+                March 11 – 27, 2027
+                <br />
+                Ground Floor Theatre
+              </p>
+              <p className="text-base leading-relaxed text-neutral-400">
+                The Minotaur is a chamber tragedy in five scenes about the
+                parts we are handed and the parts we agree to play.
+              </p>
+              <blockquote className="border-l-[3px] border-[#e6ad06] pl-4">
+                <p className="text-lg italic leading-snug text-white">
+                  &ldquo;All men wander dark mazes to their deaths.&rdquo;
+                </p>
+                <footer className="mt-3 text-sm text-neutral-400">
+                  — Asterion
+                </footer>
+              </blockquote>
+              <a
+                href="https://minotaur-play.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-block self-start bg-[#e6ad06] px-7 py-3 font-bold uppercase tracking-wide text-black hover:bg-white transition-colors"
+              >
+                Learn more
+              </a>
+            </div>
+          </div>
+        </section>
+
         {/* Vote */}
         <section className="pb-16 sm:pb-24">
           <div className="flex items-center gap-4 mb-6">
@@ -74,41 +129,6 @@ export default function Home() {
               </a>
             </div>
           </div>
-        </section>
-
-        {/* News */}
-        <section className="pb-16 sm:pb-24">
-          <div className="flex items-center gap-4 mb-6">
-            <h2 className="text-sm font-semibold uppercase tracking-[0.25em] text-[#e6ad06] whitespace-nowrap">
-              News
-            </h2>
-            <div className="h-px flex-1 bg-[#e6ad06]/40" />
-          </div>
-          <ul className="space-y-5">
-            <li className="text-lg text-neutral-300">
-              GivingTuesday is December 1. Help us raise $5,000 for original
-              theater.{" "}
-              <Link
-                href="/giving-tuesday"
-                className="font-semibold text-[#e6ad06] hover:underline"
-              >
-                Learn more
-              </Link>
-              .
-            </li>
-            <li className="text-lg text-neutral-300">
-              Coming in March 2027: L.B. Deyo&apos;s <i>The Minotaur</i>.{" "}
-              <a
-                href="https://minotaur-play.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="font-semibold text-[#e6ad06] hover:underline"
-              >
-                Learn more
-              </a>
-              .
-            </li>
-          </ul>
         </section>
 
         {/* Our work */}
