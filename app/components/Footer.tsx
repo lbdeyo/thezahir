@@ -5,14 +5,21 @@ export default function Footer() {
   return (
     <footer className="w-full bg-[#0a0a0a] border-t border-white/10 font-sans">
       <div className="max-w-5xl mx-auto px-4 sm:px-8 py-10">
-        <div className="flex flex-col gap-8 sm:flex-row sm:items-start sm:justify-between">
+        <div className="flex flex-col gap-8 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
           <div className="min-w-0">
             <h2 className="text-white font-semibold mb-3">
               Join our mailing list
             </h2>
             <MailingListForm />
           </div>
-          <div className="flex shrink-0 sm:justify-end">
+          <div className="flex shrink-0 items-center gap-3 sm:ml-auto sm:gap-6">
+            <Image
+              src="/img/bennet-raccah-logo.jpeg"
+              alt="Bennett Raccah Charitable Fund"
+              width={783}
+              height={263}
+              className="h-20 w-auto invert mix-blend-screen sm:h-28"
+            />
             <a
               href="https://www.atxtheatre.org/"
               target="_blank"
@@ -25,7 +32,7 @@ export default function Footer() {
                 alt="ATX Theatre"
                 width={144}
                 height={144}
-                className="h-24 w-24 sm:h-28 sm:w-28"
+                className="h-20 w-20 sm:h-28 sm:w-28"
               />
             </a>
           </div>
