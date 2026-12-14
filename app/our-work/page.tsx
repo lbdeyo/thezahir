@@ -54,49 +54,6 @@ export default function OurWork() {
           right now.
         </p>
 
-        <div className="rounded-lg border border-white/10 overflow-hidden bg-black p-6 sm:p-8 mb-8">
-          <p className="text-lg text-neutral-300 mb-2">
-            Coming this fall to The Rosette:
-          </p>
-          <h2 className="text-2xl sm:text-3xl font-bold tracking-tight mb-2">
-            THE EGG
-          </h2>
-          <p className="text-lg text-neutral-300 mb-6">By Noah Masterson</p>
-          <div className="flex flex-col sm:flex-row sm:gap-8 sm:items-start">
-            <div className="w-full sm:w-1/2 shrink-0 mb-4 sm:mb-0">
-              <Image
-                src="/img/the-egg/noah-arm.jpg"
-                alt="THE EGG"
-                width={1000}
-                height={1333}
-                className="w-full h-auto object-cover rounded-lg"
-              />
-            </div>
-            <div className="sm:w-1/2 min-w-0 space-y-4 text-lg text-neutral-300">
-              <p>
-                <strong>
-                  October 29–November 21, 2026
-                  <br />
-                  The Rosette
-                </strong>
-              </p>
-              <p>
-                THE EGG is a one-of-a-kind theatrical experience featuring
-                freakish birdpeople, illegal surgery, and out-of-control
-                technology.
-              </p>
-              <p>
-                Information and tickets at{" "}
-                <a
-                  href="https://the-egg-play.com"
-                  className="font-semibold text-[#e6ad06] hover:underline"
-                >
-                  the-egg-play.com
-                </a>
-              </p>
-            </div>
-          </div>
-        </div>
         <p className="text-lg text-neutral-300 mb-5 max-w-3xl hidden">
           We also plan to bring{" "}
           <a
@@ -119,6 +76,48 @@ export default function OurWork() {
               Past shows
             </h2>
             <div className="h-px flex-1 bg-[#e6ad06]/40" />
+          </div>
+
+          <div className="rounded-lg border border-white/10 overflow-hidden bg-black p-6 sm:p-8 mb-8">
+            <p className="text-lg text-neutral-300 mb-2">By Noah Masterson:</p>
+            <h3 className="text-2xl sm:text-3xl font-bold tracking-tight mb-4">
+              THE EGG
+            </h3>
+
+            <div className="flex flex-col sm:flex-row sm:gap-8 sm:items-start">
+              <div className="w-full sm:w-1/2 shrink-0 mb-4 sm:mb-0">
+                <Image
+                  src="/img/the-egg/noah-arm.jpg"
+                  alt="THE EGG"
+                  width={1000}
+                  height={1333}
+                  className="w-full h-auto object-cover rounded-lg"
+                />
+              </div>
+              <div className="sm:w-1/2 min-w-0 space-y-4 text-lg text-neutral-300">
+                <p>
+                  <strong>
+                    Ran October 29–November 21, 2026
+                    <br />
+                    The Rosette
+                  </strong>
+                </p>
+                <p>
+                  THE EGG is a one-of-a-kind theatrical experience featuring
+                  freakish birdpeople, illegal surgery, and out-of-control
+                  technology.
+                </p>
+                <p>
+                  Learn more at{" "}
+                  <a
+                    href="https://the-egg-play.com"
+                    className="font-semibold text-[#e6ad06] hover:underline"
+                  >
+                    the-egg-play.com
+                  </a>
+                </p>
+              </div>
+            </div>
           </div>
 
           <div className="rounded-lg border border-white/10 overflow-hidden bg-black p-6 sm:p-8">
