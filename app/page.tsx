@@ -40,48 +40,80 @@ export default function Home() {
             <div className="h-px flex-1 bg-[#e6ad06]/40" />
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-5 overflow-hidden rounded-lg border border-white/10 bg-black">
-            <div className="md:col-span-3 relative aspect-square md:aspect-auto md:min-h-[360px]">
-              <Image
-                src="/img/minotaur/minotaur-reading.jpg"
-                alt="A bronze bull, artwork for The Minotaur"
-                fill
-                className="object-cover object-[center_35%]"
-                sizes="(min-width: 768px) 60vw, 100vw"
-              />
-            </div>
-            <div className="md:col-span-2 p-8 sm:p-10 flex flex-col justify-center gap-4">
-              <p className="text-sm uppercase tracking-[0.2em] text-neutral-400">
-                By L.B. Deyo
-              </p>
-              <h3 className="text-4xl sm:text-5xl font-bold tracking-tight">
-                The Minotaur
-              </h3>
-              <p className="text-neutral-300">
-                March 11 – 27, 2027
-                <br />
-                Ground Floor Theatre
-              </p>
-              <p className="text-base leading-relaxed text-neutral-400">
-                The Minotaur is a chamber tragedy in five scenes about the
-                parts we are handed and the parts we agree to play.
-              </p>
-              <blockquote className="border-l-[3px] border-[#e6ad06] pl-4">
-                <p className="text-lg italic leading-snug text-white">
-                  &ldquo;All men wander dark mazes to their deaths.&rdquo;
+          <div className="flex flex-col gap-6">
+            <div className="grid grid-cols-1 md:grid-cols-5 overflow-hidden rounded-lg border border-white/10 bg-black">
+              <div className="md:col-span-3 relative aspect-square md:aspect-auto md:min-h-[360px]">
+                <Image
+                  src="/img/minotaur/minotaur-reading.jpg"
+                  alt="A bronze bull, artwork for The Minotaur"
+                  fill
+                  className="object-cover object-[center_35%]"
+                  sizes="(min-width: 768px) 60vw, 100vw"
+                />
+              </div>
+              <div className="md:col-span-2 p-8 sm:p-10 flex flex-col justify-center gap-4">
+                <p className="text-sm uppercase tracking-[0.2em] text-neutral-400">
+                  By L.B. Deyo
                 </p>
-                <footer className="mt-3 text-sm text-neutral-400">
-                  — Asterion
-                </footer>
-              </blockquote>
-              <a
-                href="https://minotaur-play.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-block self-start bg-[#e6ad06] px-7 py-3 font-bold uppercase tracking-wide text-black hover:bg-white transition-colors"
-              >
-                Learn more
-              </a>
+                <h3 className="text-4xl sm:text-5xl font-bold tracking-tight">
+                  The Minotaur
+                </h3>
+                <p className="text-neutral-300">
+                  March 11 – 27, 2027
+                  <br />
+                  Ground Floor Theatre
+                </p>
+                <p className="text-base leading-relaxed text-neutral-400">
+                  The Minotaur is a chamber tragedy in five scenes about the
+                  parts we are handed and the parts we agree to play.
+                </p>
+                <blockquote className="border-l-[3px] border-[#e6ad06] pl-4">
+                  <p className="text-lg italic leading-snug text-white">
+                    &ldquo;All men wander dark mazes to their deaths.&rdquo;
+                  </p>
+                  <footer className="mt-3 text-sm text-neutral-400">
+                    — Asterion
+                  </footer>
+                </blockquote>
+                <a
+                  href="https://minotaur-play.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-block self-start bg-[#e6ad06] px-7 py-3 font-bold uppercase tracking-wide text-black hover:bg-white transition-colors"
+                >
+                  Learn more
+                </a>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-5 overflow-hidden rounded-lg border border-white/10 bg-black">
+              <div className="md:col-span-3 relative aspect-square md:aspect-auto md:min-h-[360px] bg-black">
+                <Image
+                  src="/img/agnes/agnes-logo.jpg"
+                  alt="Agnes logo, a silver and teal letter A"
+                  fill
+                  className="object-contain"
+                  sizes="(min-width: 768px) 60vw, 100vw"
+                />
+              </div>
+              <div className="md:col-span-2 p-8 sm:p-10 flex flex-col justify-center gap-4">
+                <p className="text-sm uppercase tracking-[0.2em] text-neutral-400">
+                  By Noah Masterson
+                </p>
+                <h3 className="text-4xl sm:text-5xl font-bold tracking-tight">
+                  Agnes
+                </h3>
+                <p className="text-neutral-300">
+                  August 12 – September 4, 2027
+                  <br />
+                  Hyde Park Theatre
+                </p>
+                <p className="text-base leading-relaxed text-neutral-400">
+                  From the techno-magical world of <i>THE EGG</i>, Agnes is a
+                  dark comedy about one woman&apos;s hunger for power and
+                  dissociative make-believe.
+                </p>
+              </div>
             </div>
           </div>
         </section>
