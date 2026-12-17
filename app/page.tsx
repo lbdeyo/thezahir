@@ -115,6 +115,30 @@ export default function Home() {
                 </p>
               </div>
             </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-5 overflow-hidden rounded-lg border border-white/10 bg-black">
+              <div className="md:col-span-3 relative aspect-[1584/1360] bg-black">
+                <Image
+                  src="/img/furies/furies-poster.png"
+                  alt="Poster artwork for The Furies"
+                  fill
+                  className="object-contain"
+                  sizes="(min-width: 768px) 60vw, 100vw"
+                />
+              </div>
+              <div className="md:col-span-2 p-8 sm:p-10 flex flex-col justify-center gap-4">
+                <p className="text-sm uppercase tracking-[0.2em] text-neutral-400">
+                  By L.B. Deyo
+                </p>
+                <h3 className="text-4xl sm:text-5xl font-bold tracking-tight">
+                  The Furies
+                </h3>
+                <p className="text-neutral-300">December 2 – 18, 2027</p>
+                <p className="text-base leading-relaxed text-neutral-400">
+                  For the House of Atreus, revenge is a family business.
+                </p>
+              </div>
+            </div>
           </div>
         </section>
 
