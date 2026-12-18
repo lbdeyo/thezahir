@@ -187,6 +187,31 @@ export default function Home() {
           </div>
         </section>
 
+        {/* News */}
+        <section className="pb-16 sm:pb-24">
+          <div className="flex items-center gap-4 mb-6">
+            <h2 className="text-sm font-semibold uppercase tracking-[0.25em] text-[#e6ad06] whitespace-nowrap">
+              News
+            </h2>
+            <div className="h-px flex-1 bg-[#e6ad06]/40" />
+          </div>
+          <ul className="space-y-5">
+            <li className="text-lg text-neutral-300">
+              <i>THE EGG</i> was named one of the top 10 theatre productions
+              of 2026 by{" "}
+              <a
+                href="https://www.austinchronicle.com/arts/the-top-10-theatre-productions-of-2026/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-semibold text-[#e6ad06] hover:underline"
+              >
+                The Austin Chronicle
+              </a>
+              .
+            </li>
+          </ul>
+        </section>
+
         {/* Our work */}
         <section className="pb-16 sm:pb-24">
           <h2 className="text-3xl sm:text-4xl font-bold tracking-tight mb-6">

@@ -108,6 +108,17 @@ export default function OurWork() {
                   technology.
                 </p>
                 <p>
+                  <a
+                    href="https://www.austinchronicle.com/arts/the-top-10-theatre-productions-of-2026/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-semibold text-[#e6ad06] hover:underline"
+                  >
+                    The Austin Chronicle
+                  </a>{" "}
+                  named it one of the top 10 theatre productions of 2026.
+                </p>
+                <p>
                   Learn more at{" "}
                   <a
                     href="https://the-egg-play.com"
